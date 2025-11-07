@@ -1,0 +1,78 @@
+  git init 
+# Create Python test file 
+cat > test_app.py << EOF 
+import unittest 
+import datetime 
+class TestApp(unittest.TestCase): 
+def test_current_time(self): 
+print(f"Test executed at: {datetime.datetime.now()}") 
+self.assertTrue(True, "Basic test should always pass") 
+if __name__ == '__main__': 
+unittest.main() 
+EOF 
+git add test_app.py 
+git commit -m "Add test script" 
+git remote add origin https://github.com/username/frequent-test.git 
+git push -u origin main 
+# Create 5-minute cron workflow 
+mkdir -p .github/workflows 
+cat > .github/workflows/5min-test.yml << EOF 
+name: 5-Minute Test 
+on: 
+schedule: - cron: '*/5 * * * *'  # Every 5 minutes 
+jobs: 
+test: 
+runs-on: ubuntu-latest 
+steps: - uses: actions/checkout@v3 - name: Set up Python 
+uses: actions/setup-python@v4 
+with: 
+python-version: '3.9' - name: Run tests 
+run: | 
+echo "Starting automated test run..." 
+python -m unittest test_app.py -v 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
